@@ -1,0 +1,282 @@
+/* =========================
+   1. NAVBAR
+========================= */
+
+nav {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 18px 24px;
+}
+
+nav h2 {
+  margin: 0 0 16px;
+  color: white;
+  font-size: 26px;
+}
+
+nav > ul {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  list-style: none;
+  font-size: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #bfdbfe;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 220px;
+  padding: 8px;
+  margin: 0;
+  background-color: #1e3a8a;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dropdown-menu li {
+  padding: 10px;
+}
+
+.dropdown-menu li:hover {
+  background-color: #294b9e;
+}
+
+/* =========================
+   2. KONTEN HALAMAN
+========================= */
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+main h1 {
+  color: #1e3a8a;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+main p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   3. CARD UMUM
+========================= */
+
+main section {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+  color: #1e3a8a;
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin: 0;
+}
+
+/* =========================
+   4. KHUSUS HALAMAN PEDOMAN
+========================= */
+
+@media (min-width: 601px) {
+  .pedoman-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .pedoman-grid .card {
+    grid-column: span 2;
+  }
+
+  .pedoman-grid .card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .pedoman-grid .card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+
+/* =========================
+   5. FORMULIR
+========================= */
+
+main form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 600px;
+  margin: 28px auto;
+  padding: 28px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+form h2 {
+  color: #1e3a8a;
+}
+
+form label {
+  font-weight: bold;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #1e3a8a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #294b9e;
+}
+
+/* =========================
+   6. HALAMAN PENDAFTARAN
+========================= */
+
+.registration-page h1,
+.registration-page > p {
+  text-align: center;
+}
+
+.registration-page form {
+  margin: 30px auto 0;
+}
+
+.registration-page form h2 {
+  text-align: center;
+}
+
+/* =========================
+   7. FOOTER
+========================= */
+
+footer {
+  width: 100%;
+  padding: 20px;
+  margin-top: 30px;
+  background-color: #1e3a8a;
+  color: white;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* =========================
+   8. RESPONSIVE HP
+========================= */
+
+@media (max-width: 600px) {
+  nav {
+    padding: 16px;
+  }
+
+  nav > ul {
+    gap: 14px 18px;
+  }
+
+  main {
+    padding: 24px 16px;
+  }
+
+  main h1 {
+    font-size: 25px;
+  }
+
+  /* Card menjadi satu kolom */
+  main section {
+    grid-template-columns: 1fr;
+  }
+
+  /* Dropdown HP */
+  .dropdown-open {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
+    border-radius: 8px;
+    box-shadow: none;
+    background-color: #172f70;
+  }
+
+  .dropdown-menu li {
+    padding: 12px;
+  }
+
+  /* Formulir HP */
+  main form {
+    padding: 20px;
+  }
+}
