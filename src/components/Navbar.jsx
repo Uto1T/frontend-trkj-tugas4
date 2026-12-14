@@ -25,6 +25,10 @@ function Navbar() {
           <Link to="/karir">Karir</Link>
         </li>
 
+        <li>
+          <Link to="/admin">Admin</Link>
+        </li>
+
         <li className={dropdownOpen ? "dropdown dropdown-open" : "dropdown"}>
           <button
             onClick={() => setDropdownOpen(!dropdownOpen)}

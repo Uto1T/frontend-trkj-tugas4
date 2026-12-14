@@ -13,6 +13,7 @@ import PendaftaranProposal from "./pages/PendaftaranProposal";
 import PendaftaranSidangAkhir from "./pages/PendaftaranSidangAkhir";
 import SidangTutup from "./pages/SidangTutup";
 import Yudisium from "./pages/Yudisium";
+import Admin from "./pages/Admin";
 
 import "./App.css";
 
@@ -31,6 +32,7 @@ function App() {
         <Route path="/pendaftaran-sidang-akhir" element={<PendaftaranSidangAkhir />} />
         <Route path="/sidang-tutup" element={<SidangTutup />} />
         <Route path="/yudisium" element={<Yudisium />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
 
       <Footer />

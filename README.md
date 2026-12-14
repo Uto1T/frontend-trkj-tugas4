@@ -1,96 +1,62 @@
-
 # Frontend Website TRKJ
 
-Website Program Studi Teknik Rekayasa Komputer (TRKJ) yang dibuat menggunakan React sebagai bagian dari tugas magang di Saint Paul Sorong.
+Website Program Studi Teknik Rekayasa Komputer (TRKJ) menggunakan React, Vite, dan React Router DOM. Proyek ini mengambil data dari Backend TRKJ dan mengirim data formulir pendaftaran ke API.
 
-## Teknologi yang Digunakan
-
+## Teknologi
 - React
 - Vite
 - JavaScript
 - CSS
 - React Router DOM
+- Fetch API
 
-## Fitur Website
+## Menjalankan Project
 
-1. Beranda
-2. Dosen
-3. Berita
-4. Karir
-5. Tugas Akhir:
-   - Pedoman
-   - Pendaftaran Proposal
-   - Pendaftaran Sidang Akhir
-   - Sidang Tutup
-   - Yudisium
-6. Navbar dengan dropdown menu.
-7. Komponen Card yang dapat digunakan kembali.
-8. Formulir pendaftaran dengan notifikasi "Data terkirim".
-9. Tampilan responsif untuk perangkat desktop dan mobile.
-
-## Struktur Folder
-
-```text
-src/
-├── components/
-│   ├── Navbar.jsx
-│   ├── Footer.jsx
-│   ├── Card.jsx
-│   └── FormPendaftaran.jsx
-├── pages/
-│   ├── Beranda.jsx
-│   ├── Dosen.jsx
-│   ├── Berita.jsx
-│   ├── Karir.jsx
-│   ├── Pedoman.jsx
-│   ├── PendaftaranProposal.jsx
-│   ├── PendaftaranSidangAkhir.jsx
-│   ├── SidangTutup.jsx
-│   └── Yudisium.jsx
-├── App.jsx
-├── App.css
-├── index.css
-└── main.jsx
-```
-
-## Cara Menjalankan Project
-
-Pastikan Node.js sudah terpasang.
-
-### 1. Clone Repository
-
-```bash
-git clone https://github.com/Uto1T/frontend-trkj.git
-```
-
-### 2. Masuk ke Folder Project
-
-```bash
-cd frontend-trkj
-```
-
-### 3. Install Dependencies
+Pastikan backend berjalan pada `http://localhost:3000`, kemudian jalankan frontend:
 
 ```bash
 npm install
-```
-
-### 4. Jalankan Development Server
-
-```bash
 npm run dev
 ```
 
-### 5. Buka Browser
-
 Buka alamat lokal yang ditampilkan oleh Vite.
 
+## Integrasi API
+
+Frontend mengambil data dari endpoint:
+- `GET /api/dosen`
+- `GET /api/berita`
+- `GET /api/karir`
+- `GET /api/pedoman`
+- `GET /api/yudisium`
+
+Formulir mengirim data ke endpoint:
+- `POST /api/pendaftaran/proposal`
+- `POST /api/pendaftaran/sidang-akhir`
+- `POST /api/pendaftaran/sidang-tutup`
+
+Alamat backend dikonfigurasi di `src/api.js` sebagai `http://localhost:3000`. Jika backend berjalan di perangkat atau alamat berbeda, sesuaikan nilai `API_BASE_URL`.
+
+## Fitur
+- Sembilan halaman dengan navigasi dan dropdown.
+- Data dosen, berita, karir, pedoman, dan yudisium diambil dari API menggunakan `fetch` dalam `useEffect`.
+- Tampilan status `Memuat...` dan pesan error ketika pengambilan data gagal.
+- Tiga formulir pendaftaran mengirim JSON ke backend dan menampilkan pesan sukses atau error.
+- Pencarian lowongan berdasarkan posisi atau nama perusahaan.
+- Komponen Card dan FormPendaftaran digunakan kembali.
+
 ## Catatan
+Backend menyimpan data pendaftaran di array sementara pada memori server. Data akan hilang ketika server dimulai ulang.
 
-Formulir pendaftaran pada proyek ini merupakan simulasi frontend dan belum terhubung dengan backend maupun database.
+## Halaman Admin (Tugas 4)
 
-## Pengembang
+Buka `http://localhost:5173/admin` lalu login dengan username `admin` dan password `admin123`.
 
-Umran Eman
+- Tab Pendaftar: tabel pendaftar proposal, sidang akhir, dan sidang tutup; ubah status atau hapus.
+- Tab Berita dan Karir: tambah, edit, dan hapus data.
+- Tab Yudisium: ubah tanggal, tempat, dan syarat.
 
-Program Magang Saint Paul Sorong — 2026
+Data disimpan di memori backend dan kembali ke data awal saat backend dimulai ulang.
+
+## Repo Frontend
+https://github.com/Uto1T/frontend-trkj-tugas4
